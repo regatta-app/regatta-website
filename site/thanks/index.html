@@ -11,7 +11,8 @@
 <meta name="theme-color" content="#F5EEE3">
 <meta name="robots" content="noindex">
 <link rel="preload" href="/assets/fonts/tenor-sans-latin-400.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="/assets/site.css?v=2026-11-27">
+<link rel="preload" href="/assets/fonts/inter-latin-400.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/assets/site.css?v=2026-11-30">
 <script src="/assets/analytics.js" defer></script>
 <script>
 /* one fade-in on load, only when motion is allowed; all URLs are root-absolute so the page works from any path */
@@ -21,24 +22,10 @@
  setTimeout(function(){ d.classList.remove('js-hero'); },1000);
 }catch(e){}})();
 </script>
-<style>
-/* minimal page in the new line: cream, official mark, Tenor title, Inter text, one borderless link */
-.mn{min-height:100vh;min-height:100svh;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:var(--s24);padding:var(--s32) var(--pad-x);text-align:center}
-.mn .mk{display:block;width:72px;height:auto}
-.mn h1{font-size:var(--fs-hero);line-height:var(--lh-display);color:var(--navy)}
-.mn p{max-width:30em;font-size:var(--fs-lead);line-height:var(--lh-text);color:var(--grey)}
-.mn .back{display:inline-flex;align-items:center;min-height:44px;color:var(--navy);font-size:var(--fs-small);font-weight:var(--fw-bold);line-height:var(--lh-text);text-decoration:underline;text-decoration-color:var(--line);text-decoration-thickness:1px;text-underline-offset:6px;transition:text-decoration-color .15s ease}
-.mn .back:hover{text-decoration-color:var(--navy)}
-@media (max-width:720px){.mn .mk{width:56px}}
-/* one fade-in on load */
-@keyframes rv-fade{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
-html.js-hero .mn{animation:rv-fade 520ms var(--rv-ease) backwards}
-@media (prefers-reduced-motion:reduce){html.js-hero .mn{animation:none}}
-</style>
 </head>
 <body>
 <main class="mn">
-<svg class="mk" viewBox="30 0 790 560" aria-hidden="true"><path d="M440.642 338.206L40 548.687L525.249 1L440.642 338.206Z" fill="#CAA229"/><path d="M581.239 338.206L180.598 548.687L665.847 1L581.239 338.206Z" fill="#F05910"/><path d="M729.303 338.206L328.661 548.687L813.91 1L729.303 338.206Z" fill="#0D3769"/></svg>
+<svg class="mk" viewBox="0 0 815 589" aria-hidden="true"><path d="M440.642 338.206L40 548.687L525.249 1L440.642 338.206Z" fill="#CAA229"/><path d="M581.239 338.206L180.598 548.687L665.847 1L581.239 338.206Z" fill="#F05910"/><path d="M729.303 338.206L328.661 548.687L813.91 1L729.303 338.206Z" fill="#0D3769"/></svg>
 <h1>Thank you</h1>
 <p>Your request has been received.</p>
 <a class="back" href="/">Back to Regatta</a>
