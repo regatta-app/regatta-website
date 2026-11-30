@@ -1,0 +1,4 @@
+# A notice, not a forced block (BRAND.md section 16): GitHub asks for Daniela's review when these files change.
+# Only the owner changes the brand guide and this file.
+/BRAND.md @danimoralesarcila
+/.github/CODEOWNERS @danimoralesarcila

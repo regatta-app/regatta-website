@@ -20,6 +20,7 @@ no keys, passwords or private notes in it.
    posts (POST) to `action="/api/pilot"` and carries no
    Netlify attribute (`data-netlify`, `netlify-honeypot`: on AWS a Netlify form silently loses every
    lead); each changed page is opened at 390 px and 1440 px wide. Put the results in the PR body.
+   The brand check also runs on every PR (see "The brand guide" below).
 3. **Daniela sees it first.** Every visual change (anything a visitor sees or reads) goes to Daniela
    with a screenshot per change before it is merged. A change with nothing visual says so in its title.
 4. **Merge on Daniela's "ok".** A Claude session merges a PR only after Daniela's ok for that PR,
@@ -54,6 +55,16 @@ no keys, passwords or private notes in it.
    links) and report to Daniela in one line. Undoing a change is a revert PR, also on her word.
 
 Never force-push.
+
+## The brand guide
+
+- Every visual change follows `BRAND.md` (v2.0). Its master is the project doc `claude/brand-guidelines.md`.
+  If a change needs something that is not in it, stop and propose it, as its section 14 says.
+- `tools/check_brand.py` runs by itself on every PR (workflow "Brand check"). Its result must be clean.
+- No session edits `BRAND.md`, `.github/CODEOWNERS` or the VALUES of `tools/check_brand.py`.
+  Only the owner (Daniela) changes them.
+- The text on the home page (`site/index.html`, /home/) is Momo's. Text problems are noted for her,
+  never corrected.
 
 ## Changing a rule: the fix protocol
 

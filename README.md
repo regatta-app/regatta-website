@@ -9,6 +9,7 @@ scripts/    publish.sh: upload site/ to S3 and refresh CloudFront
             check-publish-request.sh, check-live-site.sh: used by the Publish workflow
 .github/    workflows/publish.yml: the "Publish" button and publish requests (run publish.sh from GitHub)
 publish/    REQUEST.json: the latest publish request (way C below); created by the first request
+BRAND.md    the brand guide (v2.0; only Daniela edits it); tools/check_brand.py checks new site lines against it
 index.html  accidental duplicate of site/index.html (see Notes); not served
 ```
 
