@@ -58,7 +58,7 @@ Never force-push.
 
 ## The brand guide
 
-- Every visual change follows `BRAND.md` (v2.0). Its master is the project doc `claude/brand-guidelines.md`.
+- Every visual change follows `BRAND.md` (v2.1). Its master is the project doc `claude/brand-guidelines.md`.
   If a change needs something that is not in it, stop and propose it, as its section 14 says.
 - `tools/check_brand.py` runs by itself on every PR (workflow "Brand check"). Its result must be clean.
 - No session edits `BRAND.md`, `.github/CODEOWNERS` or the VALUES of `tools/check_brand.py`.

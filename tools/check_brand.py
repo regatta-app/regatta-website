@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Brand check for the website: new lines in site/ stay inside the brand guide (BRAND.md, v2.0, Daniela, 30 Nov 2026).
+"""Brand check for the website: new lines in site/ stay inside the brand guide (BRAND.md, v2.1, Daniela, 1 Dec 2026).
 
 Purpose: BRAND.md section 12 (website rules; app rules 1, 2, 5, 6, 7, 9, 10, 11 apply too) and section 15. This check
 reads only the lines a branch ADDS to the site's pages, styles and scripts, compared with a base ref, so the Legacy values
@@ -47,7 +47,7 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parent.parent
 
 # ---------------------------------------------------------------- VALUES
-# Values come from BRAND.md v2.0. Only the owner changes them.
+# Values come from BRAND.md v2.1. Only the owner changes them.
 # (The owner is Daniela Morales. A session that finds a value wrong proposes it as BRAND.md section 14 says.)
 SIZES_PX = sorted([13, 15, 17, 20, 28, 44, 64, 83] + [24, 32, 40])  # section 3: website 8 steps + phone sizes
 SECTION_TITLE_PX = [44, 32]                                       # section 12 rule 4: 44, 32 on phones
@@ -63,6 +63,7 @@ LINE_WIDTHS_FLAGGED_PX = [2, 4]                                   # section 5 (C
 ALLOWED_COLOURS = (
     ['#0D3769', '#F5EEE3', '#CAA229', '#F05910']                  # 4.1 brand: navy, cream, gold, orange
     + ['#071833', '#F3F6FB', '#4E5A6B', '#C3CFDF', '#8397B3']     # 4.3 website: deep navy, light text, grey, line, muted
+    + ['rgba(7,24,51,.24)', 'rgba(7,24,51,.2)', 'rgba(7,24,51,.1)', 'rgba(7,24,51,.03)']  # 4.3 website tints (X1, v2.1): --deep-24/-20/-10/-3
 )
 RETIRED_COLOURS = {                                               # 4.5 in full; the replacement where the guide gives one
     '#FF5A1F': '#F05910 (Orange)',
@@ -358,7 +359,7 @@ def report_all():
                 counts[what] = counts.get(what, 0) + 1
                 totals[what] = totals.get(what, 0) + 1
         per_file.append((rel, counts))
-    print('brand report (whole site, BRAND.md v2.0, report only; old lines never fail the default check):')
+    print('brand report (whole site, BRAND.md v2.1, report only; old lines never fail the default check):')
     for rel, counts in per_file:
         print('  %s: %d' % (rel, sum(counts.values()))
               + ('  (%s)' % ', '.join('%s %d' % kv for kv in sorted(counts.items())) if counts else ''))
@@ -390,11 +391,11 @@ def main(argv=None):
     for rel, n, what, value, near in notes:
         print('  note %s:%d: %s (better: %s)' % (rel, n, what, near))
     if found:
-        print('BRAND: %d finding(s) on added lines in site/ (BRAND.md v2.0):' % len(found))
+        print('BRAND: %d finding(s) on added lines in site/ (BRAND.md v2.1):' % len(found))
         for rel, n, what, value, near in found:
             print('  %s:%d: %s: %s (allowed: %s)' % (rel, n, what, value, near))
         return 1
-    print('ok: %d added line(s) in site/ checked against BRAND.md v2.0, no finding' % len(added)
+    print('ok: %d added line(s) in site/ checked against BRAND.md v2.1, no finding' % len(added)
           + (' (%d note(s) above, not failing)' % len(notes) if notes else ''))
     return 0
 

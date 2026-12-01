@@ -1,4 +1,4 @@
-# Brand check: runs tools/check_brand.py on every pull request (BRAND.md v2.0, section 12 rule 1; P3).
+# Brand check: runs tools/check_brand.py on every pull request (BRAND.md v2.1, section 12 rule 1; P3).
 #
 # It reads only the lines the pull request adds under site/, against the PR's base branch,
 # and fails when one is off the brand guide. It runs the check's self-test first.
