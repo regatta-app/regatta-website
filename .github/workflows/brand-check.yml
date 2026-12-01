@@ -1,0 +1,34 @@
+# Brand check: runs tools/check_brand.py on every pull request (BRAND.md v2.1, section 12 rule 1; P3).
+#
+# It reads only the lines the pull request adds under site/, against the PR's base branch,
+# and fails when one is off the brand guide. It runs the check's self-test first.
+# Read-only: no secrets, no AWS, publishes nothing, writes nothing to the pull request.
+# The VALUES in tools/check_brand.py come from BRAND.md; only Daniela changes them.
+
+name: Brand check
+
+on:
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  brand-check:
+    name: brand-check
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - name: Check out the pull request (full history, so the base branch is there)
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1   # v7.0.1
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+
+      - name: Self-test of the brand check
+        run: python3 tools/test_check_brand.py
+
+      - name: Brand check on the added lines in site/
+        env:
+          BASE_REF: ${{ github.base_ref }}   # passed through env, not pasted into the shell line
+        run: python3 tools/check_brand.py --base "origin/$BASE_REF"
