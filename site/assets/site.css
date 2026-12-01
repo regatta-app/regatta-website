@@ -14,6 +14,7 @@
  --ring:var(--navy);
  /* alpha of palette colours, only for overlays, shadows and hover borders */
  --deep-82:rgba(7,24,51,.82);--deep-55:rgba(7,24,51,.55);--deep-45:rgba(7,24,51,.45);--deep-40:rgba(7,24,51,.4);--deep-12:rgba(7,24,51,.12);--deep-0:rgba(7,24,51,0);
+ --deep-24:rgba(7,24,51,.24);--deep-20:rgba(7,24,51,.2);--deep-10:rgba(7,24,51,.1);--deep-3:rgba(7,24,51,.03);
  --light-45:rgba(243,246,251,.45);--light-40:rgba(243,246,251,.4);--light-90:rgba(243,246,251,.9);
  --navy-12:rgba(13,55,105,.12);--navy-35:rgba(13,55,105,.35);
  /* typefaces */
@@ -52,7 +53,8 @@ header.bar{position:fixed;top:0;left:0;right:0;z-index:40;height:var(--barh);bac
 header.bar .wrap{height:100%;display:flex;align-items:center;justify-content:space-between}
 .brand{display:inline-flex;align-items:center;gap:var(--s16);text-decoration:none;color:var(--navy)}
 .brand svg{display:block;flex:none;width:var(--bmark);height:auto}
-.brand span{font:var(--fw-regular) var(--fs-brand)/var(--lh-display) var(--ff-mark);letter-spacing:.14em}
+.brand span{font:var(--fw-regular) var(--fs-brand)/var(--lh-display) var(--ff-mark);letter-spacing:.06em}
+@media (max-width:720px){.brand{min-height:44px}} /* logo link: 44 px tap area on phones (guide F5); the drawing does not change */
 .nav{display:flex;align-items:center}
 .nav a{color:var(--navy);text-decoration:none;font-size:var(--fs-small);font-weight:var(--fw-regular);transition:opacity .15s ease;padding:0;min-height:44px;display:inline-flex;align-items:center}
 .nav a:hover{color:var(--navy);opacity:.65}
@@ -75,6 +77,19 @@ header.bar .wrap{height:100%;display:flex;align-items:center;justify-content:spa
 .foot nav{display:flex;flex-wrap:wrap;gap:var(--s4) var(--s24);align-items:center}
 .foot a{position:relative;padding:0;display:inline-block}
 .foot a::before{content:"";position:absolute;left:0;right:0;top:calc((1lh - 44px) / 2);bottom:calc((1lh - 44px) / 2)}
-.foot .wm{font:var(--fw-regular) var(--fs-lead)/var(--lh-display) var(--ff-mark);letter-spacing:.14em;color:var(--light)}
+.foot .wm{font:var(--fw-regular) var(--fs-lead)/var(--lh-display) var(--ff-mark);letter-spacing:.06em;color:var(--light)}
 @media (max-width:720px){.foot-in{padding-block:var(--s24)}}
 @media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+
+/* Thanks and 404 pages: one minimal screen (same block on both; its fade is named mn-fade so it never meets the home's rv-fade) */
+.mn{min-height:100vh;min-height:100svh;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:var(--s24);padding:var(--s32) var(--pad-x);text-align:center}
+.mn .mk{display:block;width:72px;height:auto}
+.mn h1{font-size:var(--fs-hero);line-height:var(--lh-display);color:var(--navy)}
+.mn p{max-width:30em;font-size:var(--fs-lead);line-height:var(--lh-text);color:var(--grey)}
+.mn .back{display:inline-flex;align-items:center;min-height:44px;color:var(--navy);font-size:var(--fs-small);font-weight:var(--fw-bold);line-height:var(--lh-text);text-decoration:underline;text-decoration-color:var(--line);text-decoration-thickness:1px;text-underline-offset:6px;transition:text-decoration-color .15s ease}
+.mn .back:hover{text-decoration-color:var(--navy)}
+@media (max-width:720px){.mn .mk{width:56px}}
+/* one fade-in on load */
+@keyframes mn-fade{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
+html.js-hero .mn{animation:mn-fade 520ms var(--rv-ease) backwards}
+@media (prefers-reduced-motion:reduce){html.js-hero .mn{animation:none}}
