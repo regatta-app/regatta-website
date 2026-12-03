@@ -59,11 +59,11 @@ html{scroll-padding-top:calc(var(--barh) + var(--s24))}
 .pp strong{color:var(--navy)}
 .pp .tl{color:var(--navy);text-decoration:underline;text-decoration-color:var(--line);text-decoration-thickness:1px;text-underline-offset:3px;transition:text-decoration-color .15s ease}
 .pp .tl:hover{text-decoration-color:var(--navy)}
-.pp ul:not(.toc){margin:0 0 var(--s16);padding-left:var(--s24)}
+.pp ul:not(.toc){margin:0 0 var(--s16);padding-left:var(--s16)}
 .pp ul:not(.toc) li{margin:0 0 var(--s8)}
 .pp ul:not(.toc) li::marker{color:var(--muted)}
 .pp table{width:100%;border-collapse:separate;border-spacing:0;margin:var(--s8) 0 var(--s24);font-size:var(--fs-small);line-height:var(--lh-text)}
-.pp th{text-align:left;font-size:var(--fs-note);font-weight:var(--fw-bold);letter-spacing:.1em;text-transform:uppercase;color:var(--grey);padding:0 var(--s16) var(--s12) 0;border-bottom:1px solid var(--navy)}
+.pp th{text-align:left;font-size:var(--fs-note);font-weight:var(--fw-bold);letter-spacing:.06em;text-transform:uppercase;color:var(--grey);padding:0 var(--s16) var(--s12) 0;border-bottom:1px solid var(--navy)}
 .pp td{vertical-align:top;padding:var(--s16) var(--s16) var(--s16) 0;border-bottom:1px solid var(--line);color:var(--grey)}
 .pp td:first-child{color:var(--navy)}
 @media (max-width:720px){
@@ -72,7 +72,7 @@ html{scroll-padding-top:calc(var(--barh) + var(--s24))}
  .pp table,.pp thead,.pp tbody,.pp tr,.pp td{display:block}.pp thead{display:none}
  .pp tr{padding:var(--s12) 0;border-bottom:1px solid var(--line)}
  .pp td{padding:var(--s6) 0;border:0}
- .pp td::before{content:attr(data-label);display:block;font-size:var(--fs-note);font-weight:var(--fw-bold);letter-spacing:.1em;text-transform:uppercase;color:var(--grey)}
+ .pp td::before{content:attr(data-label);display:block;font-size:var(--fs-note);font-weight:var(--fw-bold);letter-spacing:.06em;text-transform:uppercase;color:var(--grey)}
 }
 /* gentle animations: the intro dissolves in on load, each section fades up once as it comes into view */
 @keyframes rv-text{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
