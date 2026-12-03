@@ -68,7 +68,7 @@
 <link rel="preload" href="/assets/fonts/inter-latin-400.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="/assets/fonts/playfair-display-sc-400.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="/assets/entry-poster.webp" as="image" type="image/webp" fetchpriority="high">
-<link rel="stylesheet" href="/assets/site.css?v=2026-11-30">
+<link rel="stylesheet" href="/assets/site.css?v=2026-12-03">
 <script src="/assets/analytics.js" defer></script>
 <script>
 /* section animations: the hidden start state is set here, before first paint, only when motion is allowed */
@@ -90,8 +90,8 @@ h2.t{font-size:var(--fs-title);line-height:var(--lh-head);color:var(--navy);max-
 .dk h2.t{color:var(--light)}
 .two{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:var(--col-gap);align-items:center}
 .sub{margin-top:var(--title-gap);font-family:var(--ff-head);font-size:var(--fs-lead);line-height:var(--lh-head);max-width:32em}
-.chev{display:flex;align-items:center;justify-content:center;width:48px;height:48px;color:var(--light);opacity:.75;text-decoration:none;border:0;background:none;padding:0;cursor:pointer;filter:drop-shadow(0 1px 6px var(--deep-55))}
-.chev:hover{opacity:1}
+.chev{display:flex;align-items:center;justify-content:center;width:48px;height:48px;color:var(--light);text-decoration:none;border:0;background:none;padding:0;cursor:pointer;filter:drop-shadow(0 1px 6px var(--deep-55))}
+.chev:hover{opacity:.65}
 @keyframes bob{0%,100%{transform:translateY(0)}50%{transform:translateY(6px)}}
 .chev svg{animation:bob 2.4s ease-in-out infinite}
 /* first screen: the bar, then the film filling the rest of the screen */
@@ -110,7 +110,7 @@ h2.t{font-size:var(--fs-title);line-height:var(--lh-head);color:var(--navy);max-
 .cyc-w>span.out{opacity:0;transform:translateY(-12px)}
 /* hero button: outline */
 .hero .btn-light{margin-top:var(--s32);background:transparent;color:var(--light);border:1px solid var(--light-45);font-weight:var(--fw-bold);transform:translateY(calc(-1*var(--pull,0px)));transition:transform .5s var(--rv-ease)} /* --pull: only on narrow phones, when the active phrase has fewer lines than the tallest one */
-.hero .btn-light:hover{background:transparent;color:var(--light);border-color:var(--light);opacity:1}
+.hero .btn-light:hover{background:transparent;color:var(--light);opacity:.65}
 .down{position:absolute;left:50%;bottom:var(--s16);transform:translateX(-50%)}
 /* phones: a soft, feathered shade of deep blue only behind the hero title (contrast over the brightest film frames) */
 @media (max-width:720px){
