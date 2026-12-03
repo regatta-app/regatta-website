@@ -286,7 +286,14 @@ tr.in .rg-ev .bar i{transform:scaleX(1)}
  .two,.facts{grid-template-columns:minmax(0,1fr)}
  .two,.s3 .g{gap:var(--s32)}
  .person{align-items:flex-start;gap:var(--s16)}.person img{width:96px;height:96px}
- .cmp thead th,.cmp td{width:72px}.cmp th,.cmp td{padding:var(--s12) var(--s6)}
+ /* comparison table stacked on phones (guide 6.9 "Phones: stack (web)"), as the privacy table: each row is a block, each mark carries its column label (data-label, the header's words) */
+ .cmp,.cmp tbody,.cmp tr,.cmp th,.cmp td{display:block}.cmp thead{display:none}
+ .cmp tr{padding:var(--s12) 0;border-bottom:1px solid var(--line-dk)}
+ .cmp th,.cmp td{width:auto;border:0}
+ .cmp tbody th{padding:0 0 var(--s8)}
+ .cmp td{display:flex;align-items:center;justify-content:space-between;gap:var(--s12);padding:var(--s6) var(--s12)}
+ .cmp td::before{content:attr(data-label);font-size:var(--fs-note);font-weight:var(--fw-bold);line-height:var(--lh-text);letter-spacing:.06em;text-transform:uppercase;color:var(--muted)}
+ .cmp td.us::before{color:var(--light)}
 }
 @media (prefers-reduced-motion:reduce){.dot{transition:none}}
 /* Section animations. Only transform, opacity, filter and clip-path move: layout never changes.
@@ -433,11 +440,11 @@ html.js-anim .rv-z.rv-in.rv-now .cl>li,html.js-anim .rv-z.rv-now .cl>li::before,
   <table class="cmp">
    <thead><tr><td></td><th scope="col" class="them">Closed providers</th><th scope="col" class="us">Regatta</th></tr></thead>
    <tbody>
-<tr><th scope="row">Fixed build fee + ongoing maintenance</th><td class="them"><svg role="img" aria-label="No"><use href="#i-no"/></svg></td><td class="us"><svg role="img" aria-label="Yes"><use href="#i-yes"/></svg></td></tr>
-<tr><th scope="row">Reproducible and auditable on known hardware</th><td class="them"><svg role="img" aria-label="No"><use href="#i-no"/></svg></td><td class="us"><svg role="img" aria-label="Yes"><use href="#i-yes"/></svg></td></tr>
-<tr><th scope="row">Server hosting to support team</th><td class="them"><svg role="img" aria-label="No"><use href="#i-no"/></svg></td><td class="us"><svg role="img" aria-label="Yes"><use href="#i-yes"/></svg></td></tr>
-<tr><th scope="row">You retain all data</th><td class="them"><svg role="img" aria-label="No"><use href="#i-no"/></svg></td><td class="us"><svg role="img" aria-label="Yes"><use href="#i-yes"/></svg></td></tr>
-<tr><th scope="row">You directly manage the model</th><td class="them"><svg role="img" aria-label="No"><use href="#i-no"/></svg></td><td class="us"><svg role="img" aria-label="Yes"><use href="#i-yes"/></svg></td></tr>
+<tr><th scope="row">Fixed build fee + ongoing maintenance</th><td class="them" data-label="Closed providers"><svg role="img" aria-label="No"><use href="#i-no"/></svg></td><td class="us" data-label="Regatta"><svg role="img" aria-label="Yes"><use href="#i-yes"/></svg></td></tr>
+<tr><th scope="row">Reproducible and auditable on known hardware</th><td class="them" data-label="Closed providers"><svg role="img" aria-label="No"><use href="#i-no"/></svg></td><td class="us" data-label="Regatta"><svg role="img" aria-label="Yes"><use href="#i-yes"/></svg></td></tr>
+<tr><th scope="row">Server hosting to support team</th><td class="them" data-label="Closed providers"><svg role="img" aria-label="No"><use href="#i-no"/></svg></td><td class="us" data-label="Regatta"><svg role="img" aria-label="Yes"><use href="#i-yes"/></svg></td></tr>
+<tr><th scope="row">You retain all data</th><td class="them" data-label="Closed providers"><svg role="img" aria-label="No"><use href="#i-no"/></svg></td><td class="us" data-label="Regatta"><svg role="img" aria-label="Yes"><use href="#i-yes"/></svg></td></tr>
+<tr><th scope="row">You directly manage the model</th><td class="them" data-label="Closed providers"><svg role="img" aria-label="No"><use href="#i-no"/></svg></td><td class="us" data-label="Regatta"><svg role="img" aria-label="Yes"><use href="#i-yes"/></svg></td></tr>
    </tbody>
   </table>
   </div>
