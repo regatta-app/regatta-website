@@ -94,6 +94,7 @@ h2.t{font-size:var(--fs-title);line-height:var(--lh-head);color:var(--navy);max-
 .chev:hover{opacity:1}
 @keyframes bob{0%,100%{transform:translateY(0)}50%{transform:translateY(6px)}}
 .chev svg{animation:bob 2.4s ease-in-out infinite}
+@media (prefers-reduced-motion:reduce){.chev svg{animation:none}} /* guide 6.21: no movement under reduced motion */
 /* first screen: the bar, then the film filling the rest of the screen */
 .first{height:100vh;height:100svh;display:flex;flex-direction:column;padding-top:var(--barh);background:var(--tone)}
 .hero{position:relative;flex:1 1 0;min-height:0;overflow:hidden;background:var(--deep) url(/assets/entry-poster.jpg) 50% 40%/cover no-repeat;background-image:image-set(url(/assets/entry-poster.webp) type("image/webp"),url(/assets/entry-poster.jpg) type("image/jpeg"));color:var(--light)}
@@ -291,7 +292,7 @@ tr.in .rg-ev .bar i{transform:scaleX(1)}
 @media (prefers-reduced-motion:reduce){.dot{transition:none}}
 /* Section animations. Only transform, opacity, filter and clip-path move: layout never changes.
    Each section unfolds like a card (clip-path), then its texts dissolve in, staggered. */
-:root{--rv-card:720ms;--rv-text:600ms}
+:root{--rv-card:520ms;--rv-text:520ms} /* guide 6.21: web reveals 520 ms */
 @keyframes rv-card{from{clip-path:inset(var(--s32) var(--s24) round var(--r-card))}to{clip-path:inset(0 0 round 0)}}
 @keyframes rv-text{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
 @keyframes rv-head{from{opacity:0;transform:translateY(8px);filter:blur(4px)}to{opacity:1;transform:none;filter:blur(0)}}
@@ -306,17 +307,17 @@ html.js-anim .rv-z.rv-in :is(h2.t,.sub){animation-name:rv-head}
 /* hero: held until the poster/fonts are on screen, then the title dissolves up and the button follows */
 @keyframes rv-hero{from{opacity:0;transform:translateY(16px);filter:blur(6px)}to{opacity:1;transform:none;filter:blur(0)}}
 html.js-hero:not(.hero-go) .hero :is(h1,.btn-light){opacity:0}
-html.js-hero.hero-go .hero h1{animation:rv-hero 600ms var(--rv-ease) backwards}
-html.js-hero.hero-go .hero .btn-light{animation:rv-hero 500ms var(--rv-ease) 120ms backwards}
+html.js-hero.hero-go .hero h1{animation:rv-hero 520ms var(--rv-ease) backwards}
+html.js-hero.hero-go .hero .btn-light{animation:rv-hero 520ms var(--rv-ease) 120ms backwards}
 /* sub-units with their own trigger: the chart (section 2) and the demo card (section 3) */
 @keyframes rv-sub{from{opacity:0;transform:translateY(16px);clip-path:inset(var(--s32) var(--s24) round var(--r-card))}to{opacity:1;transform:none;clip-path:inset(-120px round var(--r-card))}}
 @keyframes rv-left{from{opacity:0;transform:translateX(-16px)}to{opacity:1;transform:none}}
 @keyframes rv-line{from{transform:scaleX(0)}to{transform:scaleX(1)}}
 /* chart: the whole block (figures, dots, legend, switch) dissolves in once, opacity only */
 html.js-anim #demo:not(.rv-in){opacity:0}
-html.js-anim #demo.rv-in{animation:rv-fade 650ms cubic-bezier(0,0,.2,1)}
+html.js-anim #demo.rv-in{animation:rv-fade 520ms cubic-bezier(0,0,.2,1)}
 html.js-anim .demo-w.rv-sub:not(.rv-in){opacity:0}
-html.js-anim .demo-w.rv-sub.rv-in{animation:rv-sub 800ms var(--rv-ease) 200ms backwards}
+html.js-anim .demo-w.rv-sub.rv-in{animation:rv-sub 520ms var(--rv-ease) 200ms backwards}
 /* capabilities list: items slide in from the left; each divider draws left to right */
 html.js-anim .cl li{position:relative;border-top-color:transparent}
 html.js-anim .cl li:last-child{border-bottom-color:transparent}
