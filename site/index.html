@@ -123,7 +123,7 @@ h2.t{font-size:var(--fs-title);line-height:var(--lh-head);color:var(--navy);max-
 .demo-c{min-width:0}
 .togrow{display:flex;justify-content:flex-start;max-width:100%}
 html:not(.js) .togrow{display:none} /* the switch needs the script; without it, it would only overflow narrow phones */
-.tog{display:inline-flex;gap:var(--s2);padding:var(--s2);border:1px solid var(--line);border-radius:var(--r-pill);max-width:100%}
+.tog{display:inline-flex;gap:var(--s2);padding:var(--s2);border:1px solid var(--grey);border-radius:var(--r-pill);max-width:100%}
 .tog button{position:relative;min-height:26px;padding:0 var(--s12);border:0;border-radius:var(--r-pill);background:transparent;font:var(--fw-regular) var(--fs-note)/var(--lh-text) var(--ff-body);color:var(--navy);white-space:nowrap;cursor:pointer;transition:background-color .2s ease,color .2s ease,opacity .15s ease}
 .tog button::before{content:"";position:absolute;left:0;right:0;top:calc((26px - 44px) / 2);bottom:calc((26px - 44px) / 2)}
 .tog button[aria-selected="false"]:hover{opacity:.65}
@@ -133,7 +133,7 @@ html:not(.js) .togrow{display:none} /* the switch needs the script; without it, 
 .tog.tight button{padding:0 var(--s8)}
 .tog.stack{flex-direction:column;gap:var(--s4);padding:var(--s4) var(--s16);border-radius:var(--r-pill)}
 .tog.stack{border-color:transparent;background:transparent}
-.tog.stack button{min-height:40px;border:1px solid var(--line);border-radius:var(--r-pill)}
+.tog.stack button{min-height:40px;border:1px solid var(--grey);border-radius:var(--r-pill)}
 .tog.stack button[aria-selected="true"]{border-color:transparent}
 .tog.stack button::before{top:-2px;bottom:-2px}
 .eg+.togrow{margin-top:var(--s16);justify-content:center}
@@ -249,7 +249,7 @@ tr.in .rg-ev .bar i{transform:scaleX(1)}
 /* section 4, comparison */
 .cmp{width:100%;border-collapse:separate;border-spacing:0;margin-top:0} /* separate borders: each row (with its line) fades in as one */
 .cmp th,.cmp td{padding:var(--s16) var(--s8);border-bottom:1px solid var(--line-dk);text-align:left;font-weight:var(--fw-regular)}
-.cmp thead th{font-size:var(--fs-small);font-weight:var(--fw-bold);line-height:var(--lh-text);color:var(--muted);text-align:center;vertical-align:bottom;width:104px}
+.cmp thead th{font-size:var(--fs-note);font-weight:var(--fw-bold);line-height:var(--lh-text);letter-spacing:.06em;text-transform:uppercase;color:var(--muted);text-align:center;vertical-align:bottom;width:104px}
 .cmp thead th.us{color:var(--light)}
 .cmp tbody th{font-size:var(--fs-small);color:var(--light);line-height:var(--lh-text)}
 .cmp th:first-child,.cmp td:first-child{padding-left:0}
