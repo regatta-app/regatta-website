@@ -59,7 +59,7 @@ header.bar .wrap{height:100%;display:flex;align-items:center;justify-content:spa
 .nav a{color:var(--navy);text-decoration:none;font-size:var(--fs-small);font-weight:var(--fw-regular);transition:opacity .15s ease;padding:0;min-height:44px;display:inline-flex;align-items:center}
 .nav a:hover{color:var(--navy);opacity:.65}
 /* "Open Regatta": outline pill to the app (Austin's note and Daniela's choice, 20 Nov 2026). 44px tap area, 32px pill drawn inside it */
-.nav .open-app{position:relative;padding:0 var(--s16);font-weight:var(--fw-bold);white-space:nowrap}
+.nav .open-app{position:relative;padding:0 var(--s12);font-size:var(--fs-note);font-weight:var(--fw-bold);white-space:nowrap}
 .nav .open-app::before{content:"";position:absolute;inset:6px 0;border:1px solid var(--navy);border-radius:var(--r-pill);pointer-events:none}
 .nav .open-app:focus-visible{outline:0} /* the ring goes round the drawn pill (guide 6.5: 3 px, offset 3); it stays inside the 44px link, so the bar never clips it */
 .nav .open-app:focus-visible::before{outline:3px solid var(--ring);outline-offset:3px}
