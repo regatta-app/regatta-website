@@ -272,10 +272,11 @@ tr.in .rg-ev .bar i{transform:scaleX(1)}
 /* section 6, the access form */
 .form{display:flex;flex-direction:column;gap:var(--s24);max-width:520px}
 .fl{display:flex;flex-direction:column;gap:var(--s6)}
-.fl span{font-size:var(--fs-small);font-weight:var(--fw-bold);line-height:var(--lh-text);letter-spacing:.1em;text-transform:uppercase;color:var(--line)}
+.fl span{font-size:var(--fs-small);font-weight:var(--fw-bold);line-height:var(--lh-text);letter-spacing:.1em;text-transform:uppercase;color:var(--light)}
 .line-input{width:100%;min-width:0;height:48px;padding:0;border:0;border-bottom:1px solid var(--light-40);border-radius:0;background:transparent;font-family:inherit;font-size:var(--fs-body);line-height:var(--lh-text);color:var(--light)}
 .line-input::placeholder{color:var(--muted);opacity:1}
 .line-input:focus{outline:none;border-bottom-color:var(--light)}
+.line-input[aria-invalid="true"]{border-bottom-color:var(--gold)} /* guide 6A Forms (R2): the line turns gold on the navy website, focused or not */
 /* browser autofill: keep the dark field and light text, only the bottom line shows (Chrome/Safari paint a light box otherwise) */
 .line-input:-webkit-autofill,.line-input:-webkit-autofill:hover,.line-input:-webkit-autofill:focus{-webkit-text-fill-color:var(--light);caret-color:var(--light);-webkit-box-shadow:0 0 0 1000px var(--deep) inset;box-shadow:0 0 0 1000px var(--deep) inset;transition:background-color 600000s 0s}
 .fa{display:flex;flex-direction:column;gap:var(--s12);align-items:flex-start}
@@ -283,6 +284,11 @@ tr.in .rg-ev .bar i{transform:scaleX(1)}
 /* form status line under the button: empty (one line tall) unless the receiver sent the visitor back with an error */
 .fnote{margin:0;font-size:var(--fs-note);line-height:var(--lh-text);color:var(--light);min-height:1.6em}
 .fnote a{color:inherit}
+/* text links in the form notes: no underline, at rest or on hover (Daniela, 3 Dec 2026: "ningún enlace lleva subrayado"; differs from guide 6.3 until the guide is corrected).
+   Hover: web opacity .65 (6.2). 44 px tap area (F5), drawing unchanged */
+.pv a,.fnote a{position:relative;text-decoration:none;transition:opacity .15s ease}
+.pv a:hover,.fnote a:hover{text-decoration:none;opacity:.65}
+.pv a::before,.fnote a::before{content:"";position:absolute;left:0;right:0;top:calc(50% - 22px);bottom:calc(50% - 22px)}
 @media (max-width:720px){
  .two,.facts{grid-template-columns:minmax(0,1fr)}
  .two,.s3 .g{gap:var(--s32)}
@@ -579,7 +585,7 @@ html.js-anim .rv-z.rv-in.rv-now .cl>li,html.js-anim .rv-z.rv-now .cl>li::before,
 
  /* form: the receiver (/api/pilot) sends a failed submission back to ?error=email#s6 (bad email) or ?error=send#s6 (could not deliver) */
  var fq=/[?&]error=(email|send)(&|$)/.exec(location.search);
- if(fq){ var fe=document.getElementById('form-error'); if(fe){ if(fq[1]==='send'){ fe.innerHTML='We could not send your request. Please try again, or email us at <a href="mailto:regatta@iditarod.bio">regatta@iditarod.bio</a>.'; } else { fe.textContent='Please enter a valid work email.'; var em=document.querySelector('form[name=pilot] input[name=email]'); if(em){ em.setAttribute('aria-invalid','true'); em.setAttribute('aria-describedby','form-error'); } } } }
+ if(fq){ var fe=document.getElementById('form-error'); if(fe){ if(fq[1]==='send'){ fe.innerHTML='We could not send your request. Please try again, or email us at <a href="mailto:regatta@iditarod.bio">regatta@iditarod.bio</a>.'; } else { fe.textContent='Please enter a valid work email.'; var em=document.querySelector('form[name=pilot] input[name=email]'); if(em){ em.setAttribute('aria-invalid','true'); em.setAttribute('aria-describedby','form-error'); window.addEventListener('load',function(){ setTimeout(function(){ em.focus({preventScroll:true}); },0); }); } } } }
 })();
 </script>
 <script>
