@@ -57,8 +57,8 @@ html{scroll-padding-top:calc(var(--barh) + var(--s24))}
 .pp p{margin:0 0 var(--s16)}
 .pp p:last-child,.pp ul:last-child{margin-bottom:0}
 .pp strong{color:var(--navy)}
-.pp .tl{color:var(--navy);text-decoration:none;transition:opacity .15s ease}
-.pp .tl:hover{opacity:.65}
+.pp .tl{color:var(--navy);text-decoration:underline;text-decoration-color:var(--line);text-decoration-thickness:1px;text-underline-offset:3px;transition:text-decoration-color .15s ease}
+.pp .tl:hover{text-decoration-color:var(--navy)}
 .pp ul:not(.toc){margin:0 0 var(--s16);padding-left:var(--s16)}
 .pp ul:not(.toc) li{margin:0 0 var(--s8)}
 .pp ul:not(.toc) li::marker{color:var(--muted)}
