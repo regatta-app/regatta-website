@@ -87,8 +87,8 @@ header.bar .wrap{height:100%;display:flex;align-items:center;justify-content:spa
 .mn .mk{display:block;width:72px;height:auto}
 .mn h1{font-size:var(--fs-hero);line-height:var(--lh-display);color:var(--navy)}
 .mn p{max-width:30em;font-size:var(--fs-lead);line-height:var(--lh-text);color:var(--grey)}
-.mn .back{display:inline-flex;align-items:center;min-height:44px;color:var(--navy);font-size:var(--fs-small);font-weight:var(--fw-bold);line-height:var(--lh-text);text-decoration:underline;text-decoration-color:var(--line);text-decoration-thickness:1px;text-underline-offset:3px;transition:text-decoration-color .15s ease}
-.mn .back:hover{text-decoration-color:var(--navy)}
+.mn .back{display:inline-flex;align-items:center;min-height:44px;color:var(--navy);font-size:var(--fs-small);font-weight:var(--fw-bold);line-height:var(--lh-text);text-decoration:none;transition:opacity .15s ease}
+.mn .back:hover{opacity:.65}
 @media (max-width:720px){.mn .mk{width:56px}}
 /* one fade-in on load */
 @keyframes mn-fade{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
