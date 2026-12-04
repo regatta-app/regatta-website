@@ -77,7 +77,6 @@ header.bar .wrap{height:100%;display:flex;align-items:center;justify-content:spa
 .foot-in{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:var(--s12) var(--s16);padding-block:var(--s32)}
 .foot nav{display:flex;flex-wrap:wrap;gap:var(--s4) var(--s24);align-items:center}
 .foot a{position:relative;padding:0;display:inline-block}
-.foot a,.foot a:hover{color:var(--muted)} /* footer links in Muted, like the footer text (guide 6.8: "13 px Muted"); hover keeps the web opacity .65 (6.2) */
 .foot a::before{content:"";position:absolute;left:0;right:0;top:calc((1lh - 44px) / 2);bottom:calc((1lh - 44px) / 2)}
 .foot .wm{font:var(--fw-regular) var(--fs-lead)/1 var(--ff-mark);letter-spacing:.06em;color:var(--light)}
 @media (max-width:720px){.foot-in{padding-block:var(--s24)}}
