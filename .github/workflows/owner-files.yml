@@ -1,0 +1,36 @@
+# Owner files: goes RED when a pull request changes a file only Daniela may change
+# (BRAND.md, .github/CODEOWNERS, tools/check_brand.py), so she sees it even when nobody else is watching.
+# It is a notice, not a lock: it is not a required check. Daniela merges, and merging a red one is her call.
+# Read-only: no secrets, no AWS, publishes nothing, writes nothing to the pull request.
+
+name: Owner files
+
+on:
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  owner-files:
+    name: owner-files
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - name: Check out the pull request (full history, so the base branch is there)
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1   # v7.0.1
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+
+      - name: Fail if the pull request changes an owner file
+        env:
+          BASE_REF: ${{ github.base_ref }}   # passed through env, not pasted into the shell line
+        run: |
+          changed=$(git diff --name-only "origin/$BASE_REF"...HEAD -- BRAND.md .github/CODEOWNERS tools/check_brand.py)
+          if [ -n "$changed" ]; then
+            echo "::error::This pull request changes a file only Daniela may change:"
+            echo "$changed"
+            exit 1
+          fi
+          echo "No owner file changed."
