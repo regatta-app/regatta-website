@@ -1,9 +1,11 @@
 #!/usr/bin/env python3
-"""Brand check for the website: new lines in site/ stay inside the brand guide (BRAND.md, v2.1, Daniela, 1 Dec 2026).
+"""Brand check for the website: new lines in site/ stay inside the brand guide (BRAND.md, v2.2, Daniela, 8 Dec 2026).
 
 Purpose: BRAND.md section 12 (website rules; app rules 1, 2, 5, 6, 7, 9, 10, 11 apply too) and section 15. This check
-reads only the lines a branch ADDS to the site's pages, styles and scripts, compared with a base ref, so the Legacy values
-that are there today never fail it. Clean-ups of Legacy values are their own proposal (BRAND.md section 16). It lives in
+reads only the lines a branch ADDS to the site's pages, styles and scripts, compared with a base ref, and on each added
+line only the values that are NEW: a value that the removed lines of the same hunk already had is not a finding. So the
+Legacy values that are there today never fail it: an edit that touches a line with a Legacy value, or that removes or
+merges a Legacy name (--light-90, --deep-12), passes; a Legacy value typed in a new place still fails. Clean-ups of Legacy values are their own proposal (BRAND.md section 16). It lives in
 tools/, outside site/, so it is never published.
 Inputs: `git diff -U0 <merge-base of base and HEAD>` of site/**/*.html, *.css, *.js (the working tree, so uncommitted
 lines count too), or a unified diff given with --diff. Read as text; nothing is built or run.
@@ -21,7 +23,7 @@ What is flagged on an added line:
   3. a font weight other than 400 or 600 (500, 700 and bold are retired);
   4. a hex, rgb() or rgba() colour not in ALLOWED_COLOURS (a retired one names its replacement where the guide gives one);
   5. a section title not at 44 (32 on phones): an <h2 with an inline px size, an h2 CSS rule with a px size on the same
-     line, or the --fs-title variable;
+     line, or the --fs-title variable; on the privacy page (site/privacy/) an h2 at 28 or 24 passes too (N11);
   6. a corner radius not in RADII;
   7. orange (#F05910, rgba(240,89,16,..), the retired #FF5A1F) on a line that also has :hover, :focus, :active, a border
      or an outline;
@@ -33,7 +35,9 @@ rule 3) is not among the app rules that section 12 rule 1 applies to the website
 Not covered (check by eye, BRAND.md section 15): logo, icons, copy style, standard components, spacing, shadows, layers,
 breakpoints, tap targets, line heights, images, colours typed by hand instead of variables, outline and focus-ring widths,
 orange bars or icons when the state, border or outline is on another line. Its limits, said plainly: it reads line by
-line, so a rule split over lines is judged by the line the value is on; a moved line counts as added; a unitless size
+line, so a rule split over lines is judged by the line the value is on; a moved line counts as added only for the values
+its hunk did not already have (a value is matched by kind and value, counted: a hunk that removes one and adds two
+has one new; within a hunk it is not matched by property or selector); a unitless size
 (an SVG attribute font-size="7") is not read. It never changes a file.
 
 Run from the repository root:  python3 tools/check_brand.py                    (added lines vs origin/main)
@@ -47,10 +51,12 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parent.parent
 
 # ---------------------------------------------------------------- VALUES
-# Values come from BRAND.md v2.1. Only the owner changes them.
+# Values come from BRAND.md v2.2. Only the owner changes them.
 # (The owner is Daniela Morales. A session that finds a value wrong proposes it as BRAND.md section 14 says.)
 SIZES_PX = sorted([13, 15, 17, 20, 28, 44, 64, 83] + [24, 32, 40])  # section 3: website 8 steps + phone sizes
 SECTION_TITLE_PX = [44, 32]                                       # section 12 rule 4: 44, 32 on phones
+PRIVACY_HEADING_PX = [28, 24]                                     # section 12 rule 4, exception N11: privacy page h2
+PRIVACY_PAGES = 'site/privacy/'
 WEIGHTS = [400, 600]                                              # section 3 (T6); 'normal' is 400; 500 and 700 retired
 FAMILIES = ['tenor sans', 'inter', 'playfair display sc']         # section 2, website column
 FONT_VARS = ['--rg-fh', '--rg-fb', '--rg-fm']                     # the app-demo widgets' own font variables
@@ -63,8 +69,11 @@ LINE_WIDTHS_FLAGGED_PX = [2, 4]                                   # section 5 (C
 ALLOWED_COLOURS = (
     ['#0D3769', '#F5EEE3', '#CAA229', '#F05910']                  # 4.1 brand: navy, cream, gold, orange
     + ['#071833', '#F3F6FB', '#4E5A6B', '#C3CFDF', '#8397B3']     # 4.3 website: deep navy, light text, grey, line, muted
-    + ['rgba(7,24,51,.24)', 'rgba(7,24,51,.2)', 'rgba(7,24,51,.1)', 'rgba(7,24,51,.03)']  # 4.3 website tints (X1, v2.1): --deep-24/-20/-10/-3
-)
+    + ['rgba(7,24,51,.82)', 'rgba(7,24,51,.55)', 'rgba(7,24,51,.45)', 'rgba(7,24,51,.4)', 'rgba(7,24,51,.24)',
+       'rgba(7,24,51,.2)', 'rgba(7,24,51,.1)', 'rgba(7,24,51,.03)', 'rgba(7,24,51,0)']  # 4.3 website tints (X1; N8): --deep-82 ... --deep-0
+    + ['rgba(243,246,251,.45)', 'rgba(243,246,251,.4)']           # 4.3 website tints: --light-45, --light-40
+    + ['rgba(13,55,105,.12)', 'rgba(13,55,105,.35)']              # 4.3 website tints: --navy-12, --navy-35
+)                                                                 # Legacy, not allowed: --deep-12 (.12), --light-90 (.9)
 RETIRED_COLOURS = {                                               # 4.5 in full; the replacement where the guide gives one
     '#FF5A1F': '#F05910 (Orange)',
     '#7E8DA6': '#8397B3 (Muted)',
@@ -261,8 +270,9 @@ def colour_findings(line):
     return out
 
 
-def line_findings(line):
-    """Every finding on one line of HTML, CSS or JS: [(what, value, nearest allowed)]."""
+def line_findings(line, rel=''):
+    """Every finding on one line of HTML, CSS or JS (of file rel): [(what, value, nearest allowed)]."""
+    titles = SECTION_TITLE_PX + (PRIVACY_HEADING_PX if rel.startswith(PRIVACY_PAGES) else [])
     out = []
     for m in SIZE.finditer(line):
         out += size_findings(m.group(1))
@@ -283,10 +293,10 @@ def line_findings(line):
     out += colour_findings(line)
     for m in H2.finditer(line):
         for s in re.finditer(r'font-size\s*:\s*(\d+(?:\.\d+)?)px', m.group(0)):
-            if float(s.group(1)) not in SECTION_TITLE_PX:
+            if float(s.group(1)) not in titles:
                 out.append(('section title not 44', s.group(1) + 'px', '44px (32px on phones, in the stylesheet)'))
     for m in H2_RULE.finditer(line):
-        if float(m.group(1)) not in SECTION_TITLE_PX:
+        if float(m.group(1)) not in titles:
             out.append(('section title not 44', m.group(1) + 'px', '44px (32px on phones)'))
     for _ in INLINE.finditer(line):
         out.append(('new inline style', 'style="..."', 'a class in the shared stylesheet (BRAND.md section 12 rule 3)'))
@@ -317,20 +327,35 @@ def file_lines(rel):
         return []
 
 
-def added_lines(diff_text):
-    """[(file, line number, text)] for every added line of a unified diff with -U0."""
-    out, rel, n = [], None, 0
+def hunks(diff_text):
+    """[(file, [removed text], [(line number, added text)])] for every hunk of a unified diff (-U0).
+    The hunk header's counts say where a hunk ends, so a '--- '/'+++ ' line inside a hunk is a line, not a header."""
+    out, rel, n, old_left, new_left = [], None, 0, 0, 0
     for ln in diff_text.split('\n'):
+        if old_left > 0 or new_left > 0:
+            if ln.startswith('-'):
+                out[-1][1].append(ln[1:])
+                old_left -= 1
+            elif ln.startswith('+'):
+                out[-1][2].append((n, ln[1:]))
+                n, new_left = n + 1, new_left - 1
+            elif ln.startswith(' '):
+                n, old_left, new_left = n + 1, old_left - 1, new_left - 1
+            continue                                              # '\ No newline at end of file' and the like
         if ln.startswith('+++ '):
             p = ln[4:].strip()
             rel = None if p == '/dev/null' else (p[2:] if p.startswith(('a/', 'b/')) else p).strip('"')
         elif ln.startswith('@@'):
-            m = re.match(r'@@ -\S+ \+(\d+)(?:,\d+)? @@', ln)
-            n = int(m.group(1)) if m else 0
-        elif ln.startswith('+') and rel is not None:
-            out.append((rel, n, ln[1:]))
-            n += 1
+            m = re.match(r'@@ -\d+(?:,(\d+))? \+(\d+)(?:,(\d+))? @@', ln)
+            if m and rel is not None:
+                old_left, n, new_left = int(m.group(1) or 1), int(m.group(2)), int(m.group(3) or 1)
+                out.append((rel, [], []))
     return out
+
+
+def added_lines(diff_text):
+    """[(file, line number, text)] for every added line of a unified diff with -U0."""
+    return [(rel, n, text) for rel, _, added in hunks(diff_text) for n, text in added]
 
 
 def git_diff(base):
@@ -345,9 +370,31 @@ def git_diff(base):
     return d.stdout if d.returncode == 0 else None
 
 
-def findings_for(added):
-    return [(rel, n, what, value, near) for rel, n, text in added if checked(rel)
-            for what, value, near in line_findings(text)]
+def finding_key(what, value):
+    """What a finding is matched on between removed and added lines: its kind and its value (a colour by its rgba)."""
+    k = colour_key(value) if what in ('colour not in the guide', 'retired colour', 'colour not decided') else None
+    return (what, k if k is not None else re.sub(r'\s+', '', value).lower())
+
+
+def findings_for(hunk_list):
+    """Findings on the added lines, less the ones the removed lines of the same hunk already had (counted)."""
+    out = []
+    for rel, removed, added in hunk_list:
+        if not checked(rel):
+            continue
+        had = {}
+        for text in removed:
+            for what, value, _ in line_findings(text, rel):
+                k = finding_key(what, value)
+                had[k] = had.get(k, 0) + 1
+        for n, text in added:
+            for what, value, near in line_findings(text, rel):
+                k = finding_key(what, value)
+                if had.get(k, 0) > 0:
+                    had[k] -= 1                                   # the hunk had it before: not new
+                else:
+                    out.append((rel, n, what, value, near))
+    return out
 
 
 def report_all():
@@ -355,11 +402,11 @@ def report_all():
     for rel in front_end_files():
         counts = {}
         for ln in file_lines(rel):
-            for what, _, _ in line_findings(ln):
+            for what, _, _ in line_findings(ln, rel):
                 counts[what] = counts.get(what, 0) + 1
                 totals[what] = totals.get(what, 0) + 1
         per_file.append((rel, counts))
-    print('brand report (whole site, BRAND.md v2.1, report only; old lines never fail the default check):')
+    print('brand report (whole site, BRAND.md v2.2, report only; old lines never fail the default check):')
     for rel, counts in per_file:
         print('  %s: %d' % (rel, sum(counts.values()))
               + ('  (%s)' % ', '.join('%s %d' % kv for kv in sorted(counts.items())) if counts else ''))
@@ -384,18 +431,19 @@ def main(argv=None):
             print('error: base ref %r not found or git failed, so the added lines cannot be read (exit 2); '
                   'fetch it (fetch-depth 0) or pass --base' % a.base)
             return 2
-    added = [x for x in added_lines(text) if checked(x[0])]
-    every = findings_for(added)
+    hunk_list = [h for h in hunks(text) if checked(h[0])]
+    added = [x for h in hunk_list for x in h[2]]
+    every = findings_for(hunk_list)
     found = [f for f in every if f[2] not in NOTE_ONLY]
     notes = [f for f in every if f[2] in NOTE_ONLY]
     for rel, n, what, value, near in notes:
         print('  note %s:%d: %s (better: %s)' % (rel, n, what, near))
     if found:
-        print('BRAND: %d finding(s) on added lines in site/ (BRAND.md v2.1):' % len(found))
+        print('BRAND: %d finding(s) on added lines in site/ (BRAND.md v2.2, values new to their hunk):' % len(found))
         for rel, n, what, value, near in found:
             print('  %s:%d: %s: %s (allowed: %s)' % (rel, n, what, value, near))
         return 1
-    print('ok: %d added line(s) in site/ checked against BRAND.md v2.1, no finding' % len(added)
+    print('ok: %d added line(s) in site/ checked against BRAND.md v2.2, no new finding' % len(added)
           + (' (%d note(s) above, not failing)' % len(notes) if notes else ''))
     return 0
 
